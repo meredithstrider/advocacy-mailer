@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --green: <?= cfg.BrandAccent ?>;
+        --black: <?= cfg.BrandPrimary ?>;
+        --body: #434445;
+        --gray: #86878A;
+        --hairline: #E5E5E7;
+        --well: #EEEEEE;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #FFFFFF;
+        color: var(--body);
+        font-family: 'Work Sans', Helvetica, Arial, sans-serif;
+        font-weight: 300;
+        font-size: 15px;
+        line-height: 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px 64px; }
+      .mark {
+        font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--black);
+      }
+      .mark img { height: 26px; width: auto; display: block; }
+      .rule { height: 1px; background: var(--black); margin: 16px 0 24px; }
+      .eyebrow {
+        font-weight: 600; font-size: 11px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--green);
+      }
+      h1 {
+        font-weight: 600; font-size: 22px; line-height: 28px;
+        letter-spacing: -0.01em; color: var(--black); margin: 8px 0 0;
+      }
+      .lede { margin-top: 12px; }
+      .pick {
+        margin-top: 24px; font-size: 13px; line-height: 18px; color: var(--gray);
+      }
+      .tabs { display: flex; gap: 6px; margin-top: 10px; }
+      .tab {
+        flex: 1 1 0; padding: 10px 8px;
+        border: 1px solid var(--hairline); border-radius: 4px;
+        background: #FFFFFF; color: var(--gray);
+        font-family: inherit; font-weight: 600; font-size: 12px;
+        letter-spacing: 0.06em; text-transform: uppercase;
+        cursor: pointer; transition: all 120ms var(--ease);
+      }
+      .tab:hover { color: var(--body); border-color: var(--gray); }
+      .tab.is-active {
+        background: var(--green); border-color: var(--green); color: #FFFFFF;
+      }
+      .shot {
+        margin-top: 20px; border: 1px solid var(--hairline);
+        border-radius: 4px; overflow: hidden; background: var(--well);
+      }
+      .shot img { display: block; width: 100%; height: auto; }
+      .btn-ghost {
+        background: #FFFFFF; border: 1px solid var(--hairline); color: var(--body);
+        margin-top: 12px;
+      }
+      .btn-ghost:hover { background: #FFFFFF; border-color: var(--gray); filter: none; }
+      .copy {
+        margin-top: 12px;
+        border-left: 2px solid var(--green);
+        padding: 2px 0 2px 16px;
+        white-space: pre-wrap;
+        font-size: 15px;
+        line-height: 21px;
+      }
+      .btn {
+        display: block; width: 100%;
+        margin-top: 24px; padding: 15px 20px;
+        border: 1px solid transparent; border-radius: 4px;
+        background: var(--green); color: #FFFFFF;
+        font-family: inherit; font-weight: 600; font-size: 15px; letter-spacing: 0.02em;
+        text-align: center; text-decoration: none; cursor: pointer;
+        transition: background-color 120ms var(--ease);
+      }
+      .btn:hover { background: <?= cfg.BrandAccent ?>; filter: brightness(0.92); }
+      .btn:active { filter: brightness(0.84); }
+      .btn.is-done { background: #FFFFFF; border-color: var(--hairline); color: var(--body); }
+      .note {
+        font-size: 12px; line-height: 17px; color: var(--gray);
+        margin-top: 16px;
+      }
+      .steps {
+        margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hairline);
+        font-size: 13px; line-height: 19px; color: var(--gray);
+      }
+      .steps b { font-weight: 600; color: var(--body); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="mark">
+        <? if (cfg.LogoURL) { ?>
+          <img src="<?= cfg.LogoURL ?>" alt="<?= cfg.CompanyName ?>">
+        <? } else { ?>
+          <?= cfg.CompanyName ?>
+        <? } ?>
+      </div>
+      <div class="rule"></div>
+
+      <? if (!ok) { ?>
+
+        <div class="eyebrow"><?= copy.eyebrow ?></div>
+        <h1><?= copy.page_expired ?></h1>
+        <p class="lede"><?= copy.page_expired_body ?></p>
+
+      <? } else { ?>
+
+        <div class="eyebrow"><?= copy.page_eyebrow ?></div>
+        <h1><?= postTitle ?></h1>
+        <p class="lede"><?= copy.page_lede ?></p>
+
+        <? if (imageUrl) { ?>
+          <div class="shot"><img src="<?= imageUrl ?>" alt=""></div>
+          <a class="btn btn-ghost" href="<?= imageUrl ?>" download target="_blank" rel="noopener">
+            <?= copy.page_image_button ?>
+          </a>
+        <? } ?>
+
+        <div class="pick" id="pick" hidden>
+          <?= copy.page_pick ?>
+          <div class="tabs" id="tabs"></div>
+        </div>
+
+        <div class="copy" id="copy"><?= shareText ?></div>
+
+        <button id="go" class="btn"><?= copy.page_button ?></button>
+        <p class="note" id="note"><?= copy.page_note ?></p>
+
+        <div class="steps">
+          <? if (isLink) { ?>
+            <?= copy.page_steps_link ?>
+          <? } else { ?>
+            <?= copy.page_steps_image ?>
+          <? } ?>
+        </div>
+
+      <? } ?>
+
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var go = document.getElementById('go');
+        if (!go) return;
+
+        // Force-printed rather than escaped, so a closing script tag typed into
+        // a variant would end this block early and blank the page. The slash is
+        // escaped on the way out so the sequence can never form.
+        var VARIANTS = <?!= JSON.stringify(variants).replace(/<\//g, '<\\/') ?>;
+        var CHOICE = <?= preselect ?>;
+        var LABEL = "<?= copy.page_version ?>";
+        var copyEl = document.getElementById('copy');
+
+        if (VARIANTS.length > 1) {
+          var pick = document.getElementById('pick');
+          var tabs = document.getElementById('tabs');
+          pick.hidden = false;
+
+          VARIANTS.forEach(function (text, i) {
+            var b = document.createElement('button');
+            b.className = 'tab' + (i === CHOICE ? ' is-active' : '');
+            b.textContent = LABEL + ' ' + (i + 1);
+            b.addEventListener('click', function () {
+              CHOICE = i;
+              copyEl.textContent = VARIANTS[i];
+              Array.prototype.forEach.call(tabs.children, function (n, j) {
+                n.className = 'tab' + (j === i ? ' is-active' : '');
+              });
+            });
+            tabs.appendChild(b);
+          });
+
+          copyEl.textContent = VARIANTS[CHOICE];
+        }
+        var TOKEN = "<?= token ?>";
+        var POST = "<?= postId ?>";
+        var TARGET = "<?= linkedInUrl ?>";
+        var DONE = "<?= copy.page_done ?>";
+        var DONE_NOTE = "<?= copy.page_done_note ?>";
+        var COPY_MANUAL = "<?= copy.page_copy_manual ?>";
+        var logged = false;
+
+        function copySync(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        go.addEventListener('click', function () {
+          var TEXT = copyEl.textContent;
+          var copied = copySync(TEXT);
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(TEXT).then(function () {}, function () {});
+          }
+
+          var win = window.open(TARGET, '_blank', 'noopener');
+          if (!win) {
+            try { window.top.location.href = TARGET; } catch (e) {}
+          }
+
+          if (!logged && TOKEN && POST) {
+            logged = true;
+            google.script.run.logShare(TOKEN, POST, CHOICE);
+          }
+
+          go.textContent = DONE;
+          go.classList.add('is-done');
+          document.getElementById('note').textContent = copied ? DONE_NOTE : COPY_MANUAL;
+        });
+      })();
+    </script>
+  </body>
+</html>
